@@ -1,0 +1,19 @@
+# @package _global_
+# Box-only second-version recipe at the official 1008px tracker resolution.
+# Two nodes x eight GPUs.  Keep 10 phases per epoch; the six-epoch default
+# preserves approximately the optimizer-update budget of the validated
+# 8-GPU/30-phase run after doubling the global batch size.
+defaults:
+  - sam31_sav_box_distill_v3_1008_8gpu
+  - _self_
+scratch:
+  base_lr: 0.000002
+  num_epochs: 6
+launcher:
+  num_nodes: 2
+  gpus_per_node: 8
+paths:
+  log_dir: ./outputs/box_v2_distill_v3_1008_16gpu
+trainer:
+  model:
+    clip_boxes: true

@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - sam31_sav_native_mask_v2_mask_anchor_headlr
+  - _self_
+# Optional teacher-source control: all model/loss/optimizer/data settings remain
+# identical. Native teacher weights are a frozen copy of the joint init's mask
+# branch; readout weights and its reference-policy marker are not teacher inputs.
+paths:
+  log_dir: ./outputs/native_mask_v2_aligned/self_teacher_full_3epochs
+trainer:
+  model:
+    teacher_checkpoint_path: ${trainer.model.student_checkpoint_path}

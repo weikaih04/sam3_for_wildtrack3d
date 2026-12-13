@@ -1,0 +1,31 @@
+# @package _global_
+# Validated second-version calibration: start from the stage-1 geometry-KD
+# student, switch the frozen teacher to the same box-prompt contract used at
+# inference, and preserve the initial rectangle memory with a small KD term.
+defaults:
+  - sam31_sav_box_distill_v3_8gpu
+  - _self_
+
+scratch:
+  resolution: 1008
+  base_lr: 5.0e-7
+  phases_per_epoch: 10
+  num_epochs: 1
+
+launcher:
+  num_nodes: 2
+  gpus_per_node: 8
+
+paths:
+  log_dir: ./outputs/box_v2_distill_v4_1008_16gpu
+
+trainer:
+  model:
+    box_variant: detector_rect_v3
+    clip_boxes: true
+    memory_source: predicted
+    distill_prompt: box
+    student_checkpoint_path: ${oc.env:BOX_V2_STAGE1_CHECKPOINT,null}
+  loss:
+    all:
+      initial_memory_weight: 2.0

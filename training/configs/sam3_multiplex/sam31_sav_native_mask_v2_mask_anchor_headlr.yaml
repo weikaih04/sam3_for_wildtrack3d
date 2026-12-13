@@ -1,0 +1,25 @@
+# @package _global_
+defaults:
+  - sam31_sav_native_mask_v2_mask_anchor
+  - _self_
+# Restore the previous mask-memory recipe's readout adaptation LR. Main native
+# modules retain the low V2 LR; the inherited head and its norm adapt together.
+scratch:
+  box_head_lr: 0.0001
+paths:
+  log_dir: ./outputs/native_mask_v2_aligned/mask_anchor_headlr_full_3epochs
+trainer:
+  optim:
+    options:
+      lr:
+      - scheduler:
+          _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: ${scratch.base_lr}
+          end_value: ${divide:${scratch.base_lr},10}
+      - scheduler:
+          _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: ${scratch.box_head_lr}
+          end_value: ${divide:${scratch.box_head_lr},10}
+        param_names:
+        - student.box_head.*
+        - student.box_norm.*

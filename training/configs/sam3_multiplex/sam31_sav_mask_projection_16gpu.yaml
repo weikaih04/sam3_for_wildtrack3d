@@ -1,0 +1,23 @@
+# @package _global_
+defaults:
+  - sam31_sav_mask_box_repair_16gpu
+  - _self_
+
+scratch:
+  base_lr: 0.0000002
+  num_epochs: 1
+paths:
+  joint_init_checkpoint: ${oc.env:SAM31_JOINT_INIT}
+  log_dir: ./outputs/mask_projection_tune_20260922
+trainer:
+  checkpoint:
+    save_freq: 1
+  model:
+    _target_: training.model.mask_projection.MaskProjectionTrain
+    joint_init_checkpoint: ${paths.joint_init_checkpoint}
+  loss:
+    all:
+      _target_: training.model.mask_projection.MaskProjectionLoss
+      box_weight: 0.0
+      giou_weight: 0.0
+      projection_weight: 1.0

@@ -1,0 +1,7 @@
+{
+  "official_url": "https://github.com/facebookresearch/sam3",
+  "official_commit": "20dba30a35a497606b06cf241f5b5605ea10e77e",
+  "community_url": "https://github.com/HeverLaw/sam3.1-training",
+  "community_commit": "f18dc57a83d4a6971ad04dcef6fc43c635e0215d",
+  "imported_directory": "training"
+}

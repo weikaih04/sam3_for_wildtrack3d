@@ -1,0 +1,20 @@
+# @package _global_
+defaults:
+  - sam31_sav_native_mask_v2
+  - _self_
+# Same V2 optimizer, augmentations and loss. Explicitly repair only the anchor
+# source; preserve all fitted mask and readout tensors with a fresh optimizer.
+scratch:
+  train_batch_size: 2
+  num_epochs: 3
+launcher:
+  num_nodes: 1
+  gpus_per_node: 8
+paths:
+  log_dir: ./outputs/native_mask_v2_aligned/mask_anchor_full_3epochs
+trainer:
+  model:
+    reference_policy: previous_mask
+    box_checkpoint_path: null
+    native_checkpoint_path: null
+    student_checkpoint_path: ${oc.env:JOINT_STUDENT_CHECKPOINT,./outputs/native_mask_v2_aligned/full_v2_scale_8gpu_bs2_3epochs/checkpoints/checkpoint_30.pt}

@@ -1,0 +1,22 @@
+# @package _global_
+defaults:
+  - sam31_sav_box_distill
+  - _self_
+scratch:
+  num_train_workers: 4
+  phases_per_epoch: 10
+  num_epochs: 10
+dataset:
+  multiplier: 1
+launcher:
+  gpus_per_node: 8
+paths:
+  log_dir: ./outputs/sav_box_distill_8gpu
+trainer:
+  # Variable object counts otherwise trigger repeated cuDNN searches.
+  cuda:
+    cudnn_benchmark: false
+  model:
+    compile_teacher_components: true
+  distributed:
+    find_unused_parameters: false

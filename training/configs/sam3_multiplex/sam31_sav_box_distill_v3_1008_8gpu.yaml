@@ -1,0 +1,10 @@
+# @package _global_
+# Matches official tracker resolution; still our custom box-distillation recipe.
+# Fresh official-weight initialization is required; do not resume a 672 student.
+defaults:
+  - sam31_sav_box_distill_v3_8gpu
+  - _self_
+scratch:
+  resolution: 1008
+paths:
+  log_dir: ./outputs/sav_box_distill_v3_1008_8gpu

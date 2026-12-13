@@ -1,0 +1,9 @@
+# @package _global_
+defaults:
+  - sam31_sav_box_distill_8gpu
+  - _self_
+paths:
+  log_dir: ./outputs/sav_box_distill_v3_8gpu
+trainer:
+  model:
+    box_variant: detector_rect_v3

@@ -1,0 +1,23 @@
+# @package _global_
+defaults:
+  - sam31_sav_mask_box_repair_16gpu
+  - _self_
+
+# Controlled comparison: same official initialization, seed, data and mask LR.
+# Only the randomly initialized auxiliary head receives a higher learning rate.
+scratch:
+  box_head_lr: 0.0001
+trainer:
+  optim:
+    options:
+      lr:
+      - scheduler:
+          _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: ${scratch.base_lr}
+          end_value: ${divide:${scratch.base_lr},10}
+      - scheduler:
+          _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: ${scratch.box_head_lr}
+          end_value: ${divide:${scratch.box_head_lr},10}
+        param_names:
+        - box_head.*
